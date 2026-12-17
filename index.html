@@ -271,7 +271,7 @@
             <div>
               <p class="font-semibold text-[#1f2421] uppercase tracking-wider text-[11px] mb-1">Confidentiality &amp; Legal Disclaimer</p>
               <p>
-                All information provided in this verification form is strictly confidential and is collected solely for lineage and initiation verification purposes. Your responses are not shared with third parties, sold, or used for any unrelated purpose. Drafts are saved locally in your browser until you clear the form, and exported records should be handled with discretion.
+                All information provided in this verification form is strictly confidential and is collected solely for lineage and initiation verification purposes. Your responses are not shared with third parties, sold, or used for any unrelated purpose. Drafts are saved locally in your browser until you clear the form.
               </p>
             </div>
           </div>
@@ -318,7 +318,7 @@
 
         <dl id="summaryList" class="mt-6 space-y-4"></dl>
 
-        <div class="mt-7 pt-5 border-t border-[#efe8da] flex flex-wrap items-center justify-between gap-3">
+        <div class="mt-7 pt-5 border-t border-[#efe8da] flex items-center justify-start">
           <button
             type="button"
             id="editBtn"
@@ -327,25 +327,6 @@
             <i data-lucide="pencil" class="w-4 h-4"></i>
             Edit Responses
           </button>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              id="copyBtn"
-              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#9a5b13]/40 bg-[#fdf6ec] text-sm font-medium text-[#9a5b13] hover:bg-[#faecd8] transition-colors"
-            >
-              <i data-lucide="copy" class="w-4 h-4"></i>
-              Copy Summary
-            </button>
-            <button
-              type="button"
-              id="downloadBtn"
-              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#274c3b] hover:bg-[#1e3b2e] text-white text-sm font-semibold transition-colors"
-            >
-              <i data-lucide="download" class="w-4 h-4"></i>
-              Download .txt
-            </button>
-          </div>
         </div>
       </section>
     </div>
@@ -466,21 +447,6 @@
         progressLabel.textContent = `${filledCount} of ${QUESTIONS.length} answered`;
       }
 
-      function buildPlainSummary() {
-        const lines = [
-          'INITIATION VERIFICATION RECORD',
-          `Recorded: ${new Date().toLocaleString()}`,
-          '----------------------------------------'
-        ];
-        QUESTIONS.forEach((q, idx) => {
-          const val = document.getElementById(q.id).value.trim();
-          lines.push(`${idx + 1}. ${q.label}`);
-          lines.push(`   ${val}`);
-          lines.push('');
-        });
-        return lines.join('\n');
-      }
-
       function escapeHtml(str) {
         return str
           .replace(/&/g, '&amp;')
@@ -596,42 +562,6 @@
         form.classList.remove('hidden');
       });
 
-      document.getElementById('copyBtn').addEventListener('click', async () => {
-        const text = buildPlainSummary();
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast('Verification summary copied');
-        } catch (err) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showToast('Verification summary copied');
-          } catch (e) {
-            showToast('Unable to copy automatically');
-          }
-          document.body.removeChild(ta);
-        }
-      });
-
-      document.getElementById('downloadBtn').addEventListener('click', () => {
-        const text = buildPlainSummary();
-        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'initiation-verification.txt';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Record downloaded');
-      });
-
       document.getElementById('clearBtn').addEventListener('click', () => {
         clearModal.classList.remove('hidden');
       });
@@ -669,10 +599,4 @@
 
       loadDraft();
       updateProgress();
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
-    })();
-  </script>
-</body>
-</html>
+      if (window.lucide && typeof window.
